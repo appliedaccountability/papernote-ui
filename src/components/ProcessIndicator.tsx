@@ -89,7 +89,8 @@ export default function ProcessIndicator({
   return (
     <div className={`flex items-stretch overflow-x-auto ${className}`} role="navigation" aria-label="Process stages">
       {stages.map((stage, index) => {
-        const colors = stageColors[stage.color || 'slate'];
+        // The color can come from stored data, so a name with no entry draws as slate.
+        const colors = stageColors[stage.color ?? 'slate'] ?? stageColors.slate;
         const isActive = stage.id === activeStageId;
         const isClickable = !!onStageClick;
         const conversionRate = showConversion && index > 0 && stages[index - 1].count > 0
