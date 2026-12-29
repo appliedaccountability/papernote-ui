@@ -2059,7 +2059,6 @@ export default function DataTable<T extends BaseDataItem = BaseDataItem>({
             {visibleColumns.map((column, colIdx) => {
               const columnKey = String(column.key);
               const dynamicWidth = columnWidths[columnKey];
-              const thRef = useRef<HTMLTableCellElement>(null);
               const isDragging = draggingColumn === columnKey;
               const isDragOver = dragOverColumn === columnKey;
 
@@ -2071,7 +2070,6 @@ export default function DataTable<T extends BaseDataItem = BaseDataItem>({
               return (
                 <th
                   key={columnKey}
-                  ref={thRef}
                   draggable={reorderable}
                   onDragStart={(e) =>
                     reorderable && handleDragStart(e, columnKey)
@@ -2106,7 +2104,8 @@ export default function DataTable<T extends BaseDataItem = BaseDataItem>({
                     <div
                       className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-accent-400 group"
                       onMouseDown={(e) => {
-                        const currentWidth = thRef.current?.offsetWidth || 100;
+                        // Measured from the event: a ref here is a hook per column, which breaks when columns change.
+                        const currentWidth = e.currentTarget.closest("th")?.offsetWidth || 100;
                         handleResizeStart(e, columnKey, currentWidth);
                       }}
                     >
